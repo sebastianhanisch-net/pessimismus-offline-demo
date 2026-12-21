@@ -191,7 +191,7 @@ Drei Zustände, Abzinsung ½, ein nie belegtes Paar zählt −10. In Zustand 0: 
 
 - **Batch-Q(0)** (Unbelegtes = 0): V(1) = 0, Q(0) = (−1; −½; 0; 0) für (sicher, riskant, nie belegt, nie belegt): es wählt etwas **nie Gesehenes**.
 - **Ohne Abzug** (nie Belegtes zählt −10): V(1) = −1, Q(0) = (−3/2; −1; −10; −10): es wählt **riskant**, obwohl dahinter nur ein Beleg steht.
-- **Abzug c:** V(1) = −1 − c/10, Q(0, sicher) = −3/2 − 3c/20, Q(0, riskant) = −1 − 21c/20. **Umschlag bei c = 5/9:** darunter „riskant“, darüber „sicher“.
+- **Abzug c:** V(1) = −1 − c/10, Q(0, sicher) = −3/2 − 3c/20, Q(0, riskant) = −1 − 21c/20. **Umschlag bei c = 5/9:** darunter „riskant“, darüber „sicher“ (bis c ≈ 56,7; darüber fällt auch „sicher“ unter −10, und etwas nie Gesehenes gewinnt wieder).
             """
         )
         st.dataframe([{"c": A.c_text(x), "Q(0, sicher)": _z(float(H.q_sicher(x))), "Q(0, riskant)": _z(float(H.q_riskant(x))), "Wahl": "riskant" if H.q_riskant(x) > H.q_sicher(x) else "sicher"}
