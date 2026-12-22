@@ -2,8 +2,6 @@
 
 **[→ Demo live ausprobieren](https://sebastianhanisch-pessimismus-offline-demo.streamlit.app/)** · [GitHub](https://github.com/sebastianhanisch-net/pessimismus-offline-demo)
 
-*Hinweis: Die Live-Adresse gilt erst nach dem Deploy der App; bis dahin führt sie ins Leere.*
-
 Teil der Reihe „Offline-Reinforcement-Learning“: [Aus Logdaten lernen](https://github.com/sebastianhanisch-net/logdaten-lernen-demo), [Die Lücke in den Logdaten](https://github.com/sebastianhanisch-net/abdeckungsluecke-demo), [Eine Politik prüfen, ohne sie zu fahren](https://github.com/sebastianhanisch-net/politik-ohne-test-demo) und [Kopieren oder die Belohnung lesen?](https://github.com/sebastianhanisch-net/datenqualitaet-offline-demo).
 
 ## Worum geht es?
