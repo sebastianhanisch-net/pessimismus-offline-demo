@@ -20,7 +20,7 @@ Nach der Regel −100 hängt das schädliche c an der Datenmenge: bei 500 Überg
 * **Welt:** Raster 8 × 8, jede Zelle mit Wahrscheinlichkeit 22 % ein Regal (in den 60 Messwelten 12 bis 36 %, im Mittel 21 %), Start unten links, Ziel oben rechts. Schritt −1, Ziel +10, Abzinsung 0,99. Mit Wahrscheinlichkeit 0,1 rutscht der Roboter quer ab.
 * **Logdaten:** ganze Fahrten von höchstens 64 Schritten, bis N Übergänge erreicht sind.
 * **Datenlagen:** *Zufall* (jede Richtung gleich oft), *Experte mit Rauschen* (optimal, in 20 % der Schritte Zufall), *Mischung* (jede Fahrt mit Wahrscheinlichkeit 1/2 vom einen, sonst vom anderen), *Experte mit Fehlern* (in jeder Zelle mit Wahrscheinlichkeit 1/4 eine fest gezogene Zufallsrichtung statt der besten, dazu in 20 % der Schritte Zufall).
-* **Planen:** Zählmodell (Anteile der Folgezustände, mittlere Belohnung), dann Wertiteration. **Batch-Q(0)** setzt Unbelegtes auf 0 (den Startwert). **Ohne Abzug** (c = 0) zählt nie Belegtes −100 (die schlechteste Bewertung ohne Abzug), **mit Abzug** werden zusätzlich belegte Paare um c / √n herabgesetzt; so kann ein belegtes Paar unter −100 fallen und das nie Belegte wird gewählt. Das ist die Regel der Demo. Als Vergleich ist der **harte Ausschluss** gemessen: nie Belegtes darf gar nicht gewählt werden (nur eine Zelle ohne jeden Beleg wählt beliebig).
+* **Planen:** Zählmodell (Anteile der Folgezustände, mittlere Belohnung), dann exaktes Planen mit Politik-Iteration (nur die Vergleichsregel „Deckelung“ rechnet mit Wertiteration). **Batch-Q(0)** setzt Unbelegtes auf 0 (den Startwert). **Ohne Abzug** (c = 0) zählt nie Belegtes −100 (die schlechteste Bewertung ohne Abzug), **mit Abzug** werden zusätzlich belegte Paare um c / √n herabgesetzt; so kann ein belegtes Paar unter −100 fallen und das nie Belegte wird gewählt. Das ist die Regel der Demo. Als Vergleich ist der **harte Ausschluss** gemessen: nie Belegtes darf gar nicht gewählt werden (nur eine Zelle ohne jeden Beleg wählt beliebig).
 * **Kennzahl:** gap = (bestmöglicher Wert am Start − Wert der gelernten Politik) / (bestmöglicher Wert − Wert zufälligen Fahrens). 0 = optimal, 1 = wie Zufall, über 1 = schlechter. Exakt aus dem wahren Lagerplan berechnet.
 * **Referenz:** die beste Politik mit dem wahren Lagerplan, in dem jede nie belegte Richtung −100 zählt. Sie ist **keine** obere Schranke.
 
@@ -141,7 +141,7 @@ Reiter 2 rechnet live in einer Welt (Welt-Zufalls-Seed 908, Daten-Zufalls-Seed 3
 * [Off-Policy-Bewertung](https://sebastianhanisch-off-policy-demo.streamlit.app/) bewertet eine **feste** Policy aus Logdaten. Hier wird eine Policy **gelernt**.
 * [Q-Learning](https://sebastianhanisch-q-learning-demo.streamlit.app/) und [Dyna-Q](https://sebastianhanisch-dyna-q-demo.streamlit.app/) sammeln neue Erfahrung, während sie lernen. Hier gibt es keine neue Erfahrung.
 * [Verhaltensklonen](https://github.com/sebastianhanisch-net/verhaltensklonen-demo) und [DAgger](https://github.com/sebastianhanisch-net/dagger-demo) ahmen einen Experten nach; hier wird die Belohnung genutzt, um besser als die Fahrer zu werden.
-* „Pessimismus“ ist hier der Abzug c / √n beim Wert-Iterieren. Er ist **nicht** CQL (Conservative Q-Learning), das einen Strafterm auf Aktionen der aktuellen Policy legt.
+* „Pessimismus“ ist hier der Abzug c / √n auf der Belohnung beim Planen. Er ist **nicht** CQL (Conservative Q-Learning), das einen Strafterm auf Aktionen der aktuellen Policy legt.
 
 ## Selbst ausführen
 
@@ -165,13 +165,13 @@ python -m pytest tests
 
 ## Literatur
 
-Nur gelesen, was dabeisteht; Aussagen und Satznummern sind am Original zu prüfen.
+Mit der Stelle, auf die sich der Satz stützt; die Demo übernimmt keine Zahl daraus, und die Sätze dort haben eigene Voraussetzungen, die hier nicht nachgemessen sind.
 
-* Jin, Yang, Wang (2021), *Is Pessimism Provably Efficient for Offline RL?*, arXiv 2012.15085: Abzug als umgedrehter Erkundungsbonus; laut Satz 4.4 zählt vor allem, was die optimale Policy besucht (gelesen: Kurzfassung und Satz 4.4 in Teilen; lineare Markov-Entscheidungsprobleme).
-* Rashidinejad u. a. (2021), *Bridging Offline Reinforcement Learning and Imitation Learning*, arXiv 2103.12021: pessimistische Wert-Iteration mit Abzug (VI-LCB), Konzentrierbarkeit (gelesen: Kurzfassung und Teile; nur genannt, hier nicht gemessen).
-* Li u. a. (2022), arXiv 2204.05275: Stichprobenkomplexität des pessimistischen Zählmodells (gelesen: nur Kurzfassung).
-* Fujimoto, Meger, Precup (2019), *Off-Policy Deep Reinforcement Learning without Exploration* (BCQ), arXiv 1812.02900: Planen nur auf Aktionen aus dem Batch; die Zusage „mindestens so gut wie das Verhalten“ gilt dort nur deterministisch und bei kohärentem Batch (gelesen: Kurzfassung und Sätze in Teilen; hier nicht gemessen).
-* Kumar u. a. (2020), *Conservative Q-Learning for Offline RL*, arXiv 2006.04779: zur Abgrenzung (gelesen: Kurzfassung und zwei seiner Sätze in Teilen).
+* Jin, Yang, Wang (2021), *Is Pessimism Provably Efficient for Offline RL?*, arXiv 2012.15085: Abzug als Erkundungsbonus mit umgekehrtem Vorzeichen; Satz 4.4 (lineare Markov-Entscheidungsprobleme): in der oberen Schranke für den Abstand zur optimalen Politik zählt von den Daten nur, wie gut sie deren Weg abdecken.
+* Rashidinejad u. a. (2021), *Bridging Offline Reinforcement Learning and Imitation Learning*, arXiv 2103.12021: pessimistische Wert-Iteration (VI-LCB, Algorithmus 3) mit Abzug proportional zu V_max · √(Logarithmusfaktor / n); Satz 6 braucht eine Konzentrierbarkeit nur der optimalen Politik (Definition 1). Mit der Regel der Demo nur in der Grundform verwandt.
+* Li u. a. (2022), arXiv 2204.05275: derselbe Ansatz im Zählmodell mit Bernstein-Abzug (Algorithmus 1); Satz 1 und die untere Schranke in Satz 2: bis auf Logarithmusfaktoren minimax-optimale Datenmenge für tabellarische Markov-Entscheidungsprobleme.
+* Fujimoto, Meger, Precup (2019), *Off-Policy Deep Reinforcement Learning without Exploration* (BCQ), arXiv 1812.02900: Planen nur auf Aktionen aus dem Batch; die Zusage „mindestens so gut wie das Verhalten“ (Abschnitt 4.1, Satz 4) gilt dort für deterministische Markov-Entscheidungsprobleme und einen kohärenten Batch.
+* Kumar u. a. (2020), *Conservative Q-Learning for Offline RL*, arXiv 2006.04779: zur Abgrenzung; ein Strafterm auf die Q-Werte, mit dem der erwartete Q-Wert der Politik in den gesehenen Zuständen mit hoher Wahrscheinlichkeit nicht über ihrem wahren Wert liegt (Satz 3.2, unter Bedingungen an das Strafgewicht).
 
 ---
 

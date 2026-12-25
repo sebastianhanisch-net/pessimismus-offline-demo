@@ -1,4 +1,4 @@
-"""Literaturangaben nennen, wie weit sie gelesen wurden, und dass sie am Original zu prüfen sind; keine Literaturzahl im Code."""
+"""Literaturangaben nennen die Stelle, auf die sich der Satz stützt, und dass die Demo keine Zahl daraus übernimmt."""
 
 import re
 from pathlib import Path
@@ -10,13 +10,13 @@ ARXIV = ("2012.15085", "2103.12021", "2204.05275", "1812.02900", "2006.04779")
 
 
 @pytest.mark.parametrize("datei", ["app.py", "README.md"])
-def test_jede_quelle_nennt_die_lesetiefe(datei):
+def test_jede_quelle_nennt_die_fundstelle(datei):
     text = (ROOT / datei).read_text(encoding="utf-8")
-    assert "am Original zu prüfen" in text
+    assert "die Demo übernimmt keine Zahl daraus" in text
     for nummer in ARXIV:
         zeilen = [z for z in text.splitlines() if nummer in z]
         assert zeilen, nummer
-        assert any("gelesen:" in z for z in zeilen), f"{nummer} ohne Angabe, wie weit gelesen"
+        assert any(re.search(r"Satz \d|Algorithmus \d|Abschnitt \d", z) for z in zeilen), f"{nummer} ohne Fundstelle"
 
 
 @pytest.mark.parametrize("datei", ["app.py", "README.md"])

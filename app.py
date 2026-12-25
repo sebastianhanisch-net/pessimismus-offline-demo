@@ -277,15 +277,15 @@ Dort ist Batch-Q(0) außerdem dasselbe wie ohne Abzug (nie Belegtes zählt den s
         """
 Ohne Rutschen (p = 0) bringt der Abzug c = 1 über c = 0 hinaus praktisch nichts (Regel −100).
 
-**Abgrenzung.** „Pessimismus“ ist hier der Abzug c / √n auf der Belohnung beim Wert-Iterieren. Er ist **nicht** CQL (Conservative Q-Learning), das einen Strafterm auf Aktionen der aktuellen Policy legt.
+**Abgrenzung.** „Pessimismus“ ist hier der Abzug c / √n auf der Belohnung beim Planen im Zählmodell (Politik-Iteration). Er ist **nicht** CQL (Conservative Q-Learning), das einen Strafterm auf Aktionen der aktuellen Policy legt.
 Das Wort **Off-policy** in [Off-Policy-Bewertung](https://sebastianhanisch-off-policy-demo.streamlit.app/) meint das Bewerten einer festen Policy, hier wird gelernt.
 
-**Literatur** (nur gelesen, was dabeisteht; Aussagen und Satznummern sind am Original zu prüfen):
-- Jin, Yang, Wang (2021), *Is Pessimism Provably Efficient for Offline RL?* (arXiv 2012.15085): Abzug als umgedrehter Erkundungsbonus; laut Satz 4.4 zählt vor allem, was die optimale Policy besucht (gelesen: Kurzfassung, Satz 4.4 in Teilen; lineare MDPs).
-- Rashidinejad u. a. (2021), *Bridging Offline RL and Imitation Learning* (arXiv 2103.12021): pessimistische Wert-Iteration mit Abzug (VI-LCB), Konzentrierbarkeit (gelesen: Kurzfassung und Teile; nur genannt, hier nicht gemessen).
-- Li u. a. (2022), arXiv 2204.05275: Stichprobenkomplexität des pessimistischen Zählmodells (gelesen: nur Kurzfassung).
-- Fujimoto, Meger, Precup (2019), BCQ (arXiv 1812.02900): Planen nur auf Aktionen aus dem Batch; die Garantie „mindestens so gut wie das Verhalten“ gilt dort nur deterministisch und bei kohärentem Batch (gelesen: Kurzfassung, Sätze in Teilen; hier nicht gemessen).
-- Kumar u. a. (2020), CQL (arXiv 2006.04779): zur Abgrenzung (gelesen: Kurzfassung und zwei seiner Sätze in Teilen).
+**Literatur** (mit der Stelle, auf die sich der Satz stützt; die Demo übernimmt keine Zahl daraus, und die Sätze dort haben eigene Voraussetzungen, hier nicht nachgemessen):
+- Jin, Yang, Wang (2021), *Is Pessimism Provably Efficient for Offline RL?* (arXiv 2012.15085): Abzug als Erkundungsbonus mit umgekehrtem Vorzeichen; Satz 4.4 (lineare MDPs): in der oberen Schranke für den Abstand zur optimalen Politik zählt von den Daten nur, wie gut sie deren Weg abdecken.
+- Rashidinejad u. a. (2021), *Bridging Offline RL and Imitation Learning* (arXiv 2103.12021): pessimistische Wert-Iteration (VI-LCB, Algorithmus 3) mit Abzug proportional zu V_max · √(Logarithmusfaktor / n); Satz 6 braucht eine Konzentrierbarkeit nur der optimalen Politik (Definition 1). Mit der Regel der Demo nur in der Grundform verwandt.
+- Li u. a. (2022), arXiv 2204.05275: derselbe Ansatz im Zählmodell mit Bernstein-Abzug (Algorithmus 1); Satz 1 und die untere Schranke in Satz 2: bis auf Logarithmusfaktoren minimax-optimale Datenmenge für tabellarische MDPs.
+- Fujimoto, Meger, Precup (2019), BCQ (arXiv 1812.02900): Planen nur auf Aktionen aus dem Batch; die Zusage „mindestens so gut wie das Verhalten“ (Abschnitt 4.1, Satz 4) gilt dort für deterministische MDPs und einen kohärenten Batch.
+- Kumar u. a. (2020), CQL (arXiv 2006.04779): zur Abgrenzung; ein Strafterm auf die Q-Werte, mit dem der erwartete Q-Wert der Politik in den gesehenen Zuständen mit hoher Wahrscheinlichkeit nicht über ihrem wahren Wert liegt (Satz 3.2, unter Bedingungen an das Strafgewicht).
         """
     )
 
